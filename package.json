@@ -1,0 +1,23 @@
+{
+  "name": "@vijor-networks/totp",
+  "version": "1.0.0",
+  "description": "TOTP (RFC 6238) sin dependencias, con protección contra repetición",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vijor-networks/vijor-totp.git"
+  },
+  "keywords": [
+    "totp",
+    "panama",
+    "vijor-networks"
+  ]
+}
