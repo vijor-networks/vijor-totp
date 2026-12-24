@@ -33,7 +33,11 @@ export function base32Encode(buf: Uint8Array): string {
 
 /** Lenient decode: lowercase, spaces, dashes and padding are accepted. Throws on any other character. */
 export function base32Decode(input: string): Buffer {
-  const clean = input.toUpperCase().replace(/[\s-]/g, "").replace(/=+$/, "");
+  const stripped = input.toUpperCase().replace(/[\s-]/g, "");
+  // Linear trim of trailing padding (a /=+$/ regex backtracks quadratically on long runs of "=").
+  let end = stripped.length;
+  while (end > 0 && stripped.charCodeAt(end - 1) === 61) end--;
+  const clean = stripped.slice(0, end);
   let bits = 0;
   let value = 0;
   const out: number[] = [];
