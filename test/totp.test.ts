@@ -16,6 +16,15 @@ describe("base32", () => {
     assert.ok(base32Decode("gezd gnbv-gy3t qojq gezd gnbv gy3t qojq==").equals(Buffer.from("12345678901234567890")));
     assert.throws(() => base32Decode("GEZD1"));
   });
+  it("trims only trailing padding, and does so in linear time", () => {
+    assert.equal(base32Decode("MY======").toString(), "f");
+    assert.throws(() => base32Decode("MY==MY"));
+    assert.equal(base32Decode("=".repeat(100_000)).length, 0);
+    const start = performance.now();
+    assert.throws(() => base32Decode("A" + "=".repeat(100_000) + "1"));
+    base32Decode("MY" + "=".repeat(100_000));
+    assert.ok(performance.now() - start < 1000);
+  });
 });
 
 describe("totpCode", () => {
